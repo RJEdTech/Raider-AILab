@@ -5,6 +5,199 @@
    group: optional heading that replaces "Week of …" */
 window.RAIDER_NEWS = [
  {
+  "id": "boulder-ai-wildfire-cameras-2026",
+  "week": "2026-11-29",
+  "side": "good",
+  "date": "2026-11-23",
+  "title": "Boulder Fire Rescue uses AI cameras to spot wildfire smoke, with a person checking every alert",
+  "summary": "In Boulder County, Colorado, six cameras watch rural land around the clock. AI scans the images for anything that might be smoke, and a person verifies each one before an alert goes out. Boulder began using the system after the 2021 Marshall Fire.",
+  "numbers": [
+   "Six cameras record imagery of rural Boulder County; AI looks for visual anomalies that could be smoke, and a human verifies each one before sending an alert (<a href=\"https://www.rmpbs.org/news/science-environment/boulder-wildfires-ai-detection\" target=\"_blank\" rel=\"noopener\">Rocky Mountain PBS, Nov 23, 2026</a>).",
+   "Boulder Fire Rescue's wildland division chief estimates seven to 10 alerts per year since the city began using the system after the 2021 Marshall Fire (<a href=\"https://www.rmpbs.org/news/science-environment/boulder-wildfires-ai-detection\" target=\"_blank\" rel=\"noopener\">Rocky Mountain PBS, Nov 23, 2026</a>).",
+   "The system comes from Alert West, a company that grew out of University of California San Diego research in 2022; its camera feeds are on a public dashboard (<a href=\"https://www.rmpbs.org/news/science-environment/boulder-wildfires-ai-detection\" target=\"_blank\" rel=\"noopener\">Rocky Mountain PBS, Nov 23, 2026</a>).",
+   "No figures were given for minutes saved, cost, or false alarms (<a href=\"https://www.rmpbs.org/news/science-environment/boulder-wildfires-ai-detection\" target=\"_blank\" rel=\"noopener\">Rocky Mountain PBS, Nov 23, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Rare events, many images: why the human check matters",
+   "html": "A smoke detector that watches millions of images a year faces a <b>base-rate problem</b>: real fires are rare, so even a tiny false-alarm rate produces many false flags. If 1 in 10,000 images gets flagged but only about 10 a year are real fires, almost every flag is a cloud, dust or a car's headlights. That is why the design matters: the AI does the tireless watching (\"the cameras don't take a break\"), and a trained person decides which flags are real. Good systems are judged on three numbers: how many real fires they catch (<b>recall</b>), how many flags are real (<b>precision</b>), and how many minutes earlier they warn than a 911 call."
+  },
+  "hook": {
+   "prompt": "Teaching assumptions: each camera saves one image a minute, all day, every day, and the AI flags 1 in 10,000 images as possible smoke.",
+   "parts": [
+    {
+     "label": "(a) How many images do the six cameras make in one day?",
+     "answer": 8640,
+     "tol": 1,
+     "unit": "images"
+    },
+    {
+     "label": "(b) How many flags would a person need to check in a year (365 days)? Round to the nearest whole flag.",
+     "answer": 315,
+     "tol": 1,
+     "unit": "flags"
+    },
+    {
+     "label": "(c) If 10 of those flags a year are real fires, what percent of flags are real?",
+     "answer": 3.2,
+     "tol": 0.1,
+     "unit": "%"
+    }
+   ],
+   "worked": "(a) 6 &times; 60 &times; 24 = <b>8,640 images</b> a day. (b) 8,640 &times; 365 = 3,153,600 images; &divide; 10,000 = 315.4, about <b>315 flags</b>. (c) 10 &divide; 315.36 = 0.0317, about <b>3.2%</b>. Most flags are false, so without a person checking, crews would chase about 30 false alarms for every real fire. The made-up rates show the shape of the problem; the real rates were not published."
+  },
+  "hides": "We do not know how many fires the cameras found first, how many minutes earlier than a phone call, how many they missed, or how many false flags staff screened out. Seven to 10 alerts a year is an estimate from one official. Spotting smoke sooner helps, but it does not put out a fire; that still takes crews, weather luck and defensible space around homes.",
+  "evidence": "Preliminary: one news report quoting the fire department, with no published accuracy data. The company's own claims were not reviewed.",
+  "investigate": "Look at the National Interagency Fire Center's statistics (nifc.gov) for the number of wildfires and acres burned in Colorado in recent years. What share of US wildfires are started by people?",
+  "ask": [
+   "Not public; the article does not say what images the model learned from.",
+   "Not public; no accuracy or false-alarm rates were published.",
+   "Partly: the camera feeds are on a public dashboard, but the model is not.",
+   "Yes. A person verifies every possible smoke flag before an alert is sent.",
+   "A missed fire can grow unseen; a false alarm costs staff time. Who pays is unknown.",
+   "Not applicable; it makes no decisions about individual people.",
+   "Residents of rural Boulder County; the number covered was not given."
+  ],
+  "related": [
+   {
+    "href": "index.html#detector",
+    "label": "The AI detector flagged an essay. Was it really AI?"
+   },
+   {
+    "href": "index.html#frontier",
+    "label": "The jagged frontier: which tasks should you hand to AI?"
+   }
+  ]
+ },
+ {
+  "id": "nepal-ai-detector-students-court-2026",
+  "week": "2026-11-29",
+  "side": "harm",
+  "date": "2026-11-25",
+  "title": "Law students in Nepal take AI-detector rejections to the Supreme Court (alleged)",
+  "summary": "Six law students at Tribhuvan University's Nepal Law Campus asked Nepal's Supreme Court to stop the university from rejecting work based on AI-detection software. They allege the tools are unreliable and the rules have no legal basis. These are allegations; no court has ruled (checked November 29, 2026).",
+  "numbers": [
+   "Six students filed a writ petition on November 13 in Nepal's Supreme Court; after an earlier dismissal, the court agreed to register the case, with a preliminary hearing scheduled, as of November 25 (<a href=\"https://kathmandupost.com/science-technology/2026/11/25/ai-detection-woes-drive-students-to-court-universities-search-for-answers\" target=\"_blank\" rel=\"noopener\">The Kathmandu Post, Nov 25, 2026</a>).",
+   "They allege the university relies on AI-detection software without adequate research or a sound evidential basis, has no legal authority for rules that allow such rejections, and that Turnitin's collection of student data raises privacy concerns (<a href=\"https://kathmandupost.com/science-technology/2026/11/25/ai-detection-woes-drive-students-to-court-universities-search-for-answers\" target=\"_blank\" rel=\"noopener\">The Kathmandu Post, Nov 25, 2026</a>).",
+   "According to the petitioners, one student's self-written article was flagged 4% AI by iThenticate, while other tools showed no or negligible AI use; Supreme Court judgments were flagged 70% to 80% AI-generated when tested (<a href=\"https://kathmandupost.com/science-technology/2026/11/25/ai-detection-woes-drive-students-to-court-universities-search-for-answers\" target=\"_blank\" rel=\"noopener\">The Kathmandu Post, Nov 25, 2026</a>).",
+   "One college automatically rejects assignments if detected AI use is above 20% (<a href=\"https://kathmandupost.com/science-technology/2026/11/25/ai-detection-woes-drive-students-to-court-universities-search-for-answers\" target=\"_blank\" rel=\"noopener\">The Kathmandu Post, Nov 25, 2026</a>).",
+   "Turnitin's own report says a \"likely AI-generated\" result should not be treated as conclusive and that human assessment is essential (<a href=\"https://kathmandupost.com/science-technology/2026/11/25/ai-detection-woes-drive-students-to-court-universities-search-for-answers\" target=\"_blank\" rel=\"noopener\">The Kathmandu Post, Nov 25, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Thresholds, false positives and who gets hurt",
+   "html": "An AI detector gives a score, and a school picks a <b>threshold</b> (\"reject above 20%\"). Any threshold makes two kinds of mistakes: honest work flagged (<b>false positives</b>) and AI work missed (false negatives). When most work is honest, even a small false-positive rate can mean that a large share of the <b>rejected</b> work is honest. The rate also multiplies across many assignments: a student who turns in dozens of pieces of work a year faces many chances to be wrongly flagged. That is why the vendor says a score is not proof, and why an automatic rule with no human review is the risky part."
+  },
+  "hook": {
+   "prompt": "Made-up teaching numbers: a college receives 2,000 honest essays and 200 essays written by AI. The detector wrongly flags 1% of honest essays and catches 90% of AI essays.",
+   "parts": [
+    {
+     "label": "(a) How many honest essays are wrongly flagged?",
+     "answer": 20,
+     "tol": 0.5,
+     "unit": "essays"
+    },
+    {
+     "label": "(b) Of all flagged essays, what percent are honest?",
+     "answer": 10,
+     "tol": 0.2,
+     "unit": "%"
+    },
+    {
+     "label": "(c) If those 2,000 honest students each turn in 10 assignments a year, about how many wrongful flags happen in a year?",
+     "answer": 200,
+     "tol": 1,
+     "unit": "flags"
+    }
+   ],
+   "worked": "(a) 2,000 &times; 0.01 = <b>20 essays</b>. (b) AI essays caught: 200 &times; 0.9 = 180. Flagged total: 20 + 180 = 200. Honest share: 20 &divide; 200 = <b>10%</b>, so 1 in 10 rejections punishes honest work. (c) 2,000 &times; 10 &times; 0.01 = <b>200 wrongful flags</b> a year. With an automatic reject rule, each one lands on a real student. The real error rates for these tools in this setting were not published."
+  },
+  "hides": "This is a pending case: the students' claims have not been tested in court, and the university's side was only partly reported. The 4% and 70% to 80% results come from the petitioners. We do not know how many students have had work rejected, or the detectors' real error rates on Nepali students' writing in English. Some AI use rules exist to protect learning, so the question is not only whether detectors are accurate but how schools decide.",
+  "evidence": "Pending lawsuit (alleged), read through one newspaper report; the petition and court records were not checked. Checked November 29, 2026.",
+  "investigate": "Find your school's academic honesty policy on AI. Does it say how AI-detector results are used, and whether a teacher or committee must review a flag before any penalty?",
+  "ask": [
+   "Not public; the vendors do not publish their training data.",
+   "Not public; the vendor says its \"likely AI\" label is not conclusive.",
+   "No. Students see a percentage, not the reasons for it.",
+   "Supposed to: Turnitin says human review is essential, but one college rejects automatically above 20%.",
+   "Honest students can lose grades or have to redo work; they bear the cost. The case is pending (checked Nov 29, 2026).",
+   "The students went to the Supreme Court; campus appeal routes were not described.",
+   "Unknown; how many students the rules cover was not reported."
+  ],
+  "related": [
+   {
+    "href": "index.html#detector",
+    "label": "The AI detector flagged an essay. Was it really AI?"
+   },
+   {
+    "href": "index.html#blackbox",
+    "label": "Can you see why? Training data, black boxes and appeals"
+   }
+  ]
+ },
+ {
+  "id": "enverus-ai-water-footprint-2026",
+  "week": "2026-11-29",
+  "side": "both",
+  "date": "2026-11-24",
+  "title": "Analysis: most of AI's water footprint comes from the power plant, not the data center",
+  "summary": "An analysis by Enverus, an energy data company, estimates that a month of heavy chatbot use takes about 1.9 gallons of water, mostly at the power plants that make the electricity. The per-user number is small, but it depends on how the power is made, and a data center campus still uses about as much water per acre as a golf course.",
+  "numbers": [
+   "About 1.9 gallons of water for $25 a month of frontier AI chatbot use, counting the water used to make the electricity; company-reported (<a href=\"https://www.worldoil.com/news/2026/11/24/most-of-ai-s-water-footprint-comes-from-the-power-plant-not-the-data-center-enverus-says/\" target=\"_blank\" rel=\"noopener\">World Oil, reporting an Enverus Intelligence Research analysis, Nov 24, 2026</a>).",
+   "For the same $25: about 31 gallons for household electricity on an all-natural-gas grid, 308 gallons for almond milk, and 679 gallons for public golf course green fees; company-reported (<a href=\"https://www.worldoil.com/news/2026/11/24/most-of-ai-s-water-footprint-comes-from-the-power-plant-not-the-data-center-enverus-says/\" target=\"_blank\" rel=\"noopener\">World Oil, reporting an Enverus Intelligence Research analysis, Nov 24, 2026</a>).",
+   "About 90% of the water linked to running AI models is consumed at the power plant, not the data center; company-reported (<a href=\"https://www.worldoil.com/news/2026/11/24/most-of-ai-s-water-footprint-comes-from-the-power-plant-not-the-data-center-enverus-says/\" target=\"_blank\" rel=\"noopener\">World Oil, reporting an Enverus Intelligence Research analysis, Nov 24, 2026</a>).",
+   "A modern hyperscale data center campus uses about 32,100 gallons per acre per month, less than irrigated rice, almonds or alfalfa and roughly in line with an average US golf course; company-reported (<a href=\"https://www.worldoil.com/news/2026/11/24/most-of-ai-s-water-footprint-comes-from-the-power-plant-not-the-data-center-enverus-says/\" target=\"_blank\" rel=\"noopener\">World Oil, reporting an Enverus Intelligence Research analysis, Nov 24, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Per-what? Direct and indirect water",
+   "html": "Data centers use water directly to cool chips, and <b>indirectly</b> through electricity: thermal power plants (gas, coal, nuclear) boil water to spin turbines and evaporate more to cool down. If 90% of AI's water is at the power plant, the biggest lever is the <b>grid</b>: wind and solar use almost no water to run. The comparisons here are <b>per dollar spent</b>, which is one fair way to compare very different things, but not the only one. Per kilowatt-hour, per person, or per gallon of local water supply in a dry place can tell a different story."
+  },
+  "hook": {
+   "prompt": "Use the reported numbers. Part (c) assumes a 500-acre data center campus.",
+   "parts": [
+    {
+     "label": "(a) For $25, almond milk uses how many times the water of AI chatbot use (308 vs 1.9 gallons)? Round to one decimal.",
+     "answer": 162.1,
+     "tol": 0.2,
+     "unit": "times"
+    },
+    {
+     "label": "(b) Of the 1.9 gallons, how many are used at the power plant (90%)?",
+     "answer": 1.71,
+     "tol": 0.01,
+     "unit": "gallons"
+    },
+    {
+     "label": "(c) A 500-acre campus at 32,100 gallons per acre per month uses how many million gallons in a year?",
+     "answer": 192.6,
+     "tol": 0.2,
+     "unit": "million gallons"
+    }
+   ],
+   "worked": "(a) 308 &divide; 1.9 = <b>162.1 times</b>. (b) 1.9 &times; 0.90 = <b>1.71 gallons</b>, leaving about 0.19 gallons at the data center. (c) 500 &times; 32,100 &times; 12 = 192,600,000 gallons, or <b>192.6 million gallons</b> a year. Tiny per user, large in one place: both are true, and which matters depends on whether you are one user or a town drawing on the same river."
+  },
+  "hides": "This is a company's analysis, not a peer-reviewed study, and the article does not give its method or assumptions (which AI models, which grids, what price per use). It counts using AI, not training it. Water in a wet region and water in a drought-stricken basin are not equal, and an average hides the local strain one big campus can put on a small water system. Water is also only one cost: electricity use and grid costs are separate questions.",
+  "evidence": "Preliminary: a private analysis reported by an energy trade publication. Company-reported; not independently checked.",
+  "investigate": "Use the US Geological Survey's water use data (usgs.gov, \"Water Use in the United States\") to find how much water thermoelectric power plants withdraw compared with irrigation. Which is larger in Colorado?",
+  "ask": [
+   "Not applicable; this is a study of water use, not one AI model.",
+   "Not applicable; the report compares water per $25 spent (company-reported).",
+   "Partly: the findings are public, but the full method was not in the coverage and data centers often do not report water use.",
+   "Unknown; no independent review was mentioned.",
+   "If water use is undercounted, people near data centers and power plants bear the strain; who pays is unknown.",
+   "Not described in the report.",
+   "Everyone on grids that power data centers; no number was given."
+  ],
+  "related": [
+   {
+    "href": "index.html#datacenter",
+    "label": "Who pays for the data center? The headline and the math"
+   },
+   {
+    "href": "index.html#promptcost",
+    "label": "What does one AI prompt cost?"
+   }
+  ]
+ },
+ {
   "id": "dublin-ai-flood-warning-2026",
   "week": "2026-11-22",
   "side": "good",
