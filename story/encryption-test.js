@@ -1,0 +1,21 @@
+/* Test yourself: "Who can see your texts and photos?" Steps are 1-based story steps. */
+TestYourself.mount({lab:'AILab',id:'encryption',title:'Raider AILab · Who can see your texts and photos?',el:'#ty',scrollTo:'#story',go:i=>window.Story.go(i),
+ questions:[
+ {q:'With a shift of 3, what does the word “cab” become?',choices:['fed','dbc','zxy','cab'],answer:0,
+  hint:'Move each letter 3 places down the alphabet: c→f.',step:2,stepName:'scramble it',
+  why:'c→f, a→d, b→e: “fed”. Your friend shifts back 3 to read it.'},
+ {q:'A password is 3 lowercase letters. How many passwords are possible?',answer:17576,tol:0,unit:'',
+  hint:'26 × 26 × 26.',step:4,stepName:'the rule',
+  why:'26³ = 17,576.'},
+ {q:'Adding one more character from a–z multiplies the number of possible passwords by how much?',answer:26,tol:0,unit:'×',
+  hint:'Every old password gets one new ending for each letter.',step:4,stepName:'the rule',
+  why:'Each new character is one more × 26, so length is the exponent.'},
+ {q:'A 6-digit passcode has 1,000,000 possibilities. At 138,675 guesses a second, how many seconds to try them all?',answer:7.2,tol:.1,unit:'s',
+  hint:'1,000,000 ÷ 138,675.',step:3,stepName:'count the keys',
+  why:'1,000,000 ÷ 138,675 ≈ 7.2 seconds, which is why phones also lock you out after wrong tries.'},
+ {q:'Why does “P@ssw0rd!” fall in seconds even though it has 9 characters and symbols?',choices:['It is on the guess lists: swapping letters for symbols is a trick guessers try first','Symbols are easy for computers','It is too long','Exclamation points are not allowed'],answer:0,
+  hint:'Look at the machine’s guess list.',step:5,stepName:'the weak spot',
+  why:'Guessers try common passwords and common swaps before any math. Random words or random letters have no shortcut.'},
+ {q:'The AI found an attack 200 to 800 times faster against a 7-round version of AES-128. What does that mean for the real AES-128 (10 rounds)?',choices:['It is not affected: the shortcut does not reach 10 rounds','It is broken','Everyone must change passwords today','AES now has 7 rounds'],answer:0,
+  hint:'How many rounds does the real one use?',step:6,stepName:'the AI news',
+  why:'The attack works only on a weakened test version and still needs an impractical amount of data. Anthropic: “neither result affects production systems.”'}]});
