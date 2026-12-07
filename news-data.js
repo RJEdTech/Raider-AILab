@@ -5,6 +5,138 @@
    group: optional heading that replaces "Week of …" */
 window.RAIDER_NEWS = [
  {
+  "id": "cambridge-ai-kidney-cancer-ct-2026",
+  "week": "2026-12-06",
+  "side": "good",
+  "date": "2026-12-04",
+  "title": "Cambridge AI found all 13 kidney cancers in a screening trial, on scans taken for something else",
+  "summary": "University of Cambridge researchers built an AI tool, RADAR, that looks for kidney cancer on the plain CT scans already taken for lung cancer screening. Tested on scans from almost 4,000 people, it found every confirmed kidney cancer. The study appeared in <i>Nature Health</i>.",
+  "numbers": [
+   "RADAR was trained on 1,300 paired contrast-enhanced and non-contrast CT scans, then tested on scans from almost 4,000 participants in the Yorkshire Kidney Screening Trial (<a href=\"https://www.eurekalert.org/news-releases/1153831\" target=\"_blank\" rel=\"noopener\">University of Cambridge release via EurekAlert, Dec 4, 2026</a>).",
+   "It identified all 13 confirmed kidney cancers and all 5 benign kidney tumours, and 4 of 8 other lesions that needed assessment; the 4 it missed were all 18 mm or smaller (<a href=\"https://www.eurekalert.org/news-releases/1153831\" target=\"_blank\" rel=\"noopener\">University of Cambridge release via EurekAlert, Dec 4, 2026</a>).",
+   "It flagged a 2.3 cm kidney mass that the original trial had missed; that patient is under clinical follow-up (<a href=\"https://www.eurekalert.org/news-releases/1153831\" target=\"_blank\" rel=\"noopener\">University of Cambridge release via EurekAlert, Dec 4, 2026</a>).",
+   "In computer simulations where only AI-flagged scans go to radiologists, screening costs fell by around 44% and radiation from further scans by around 29% (<a href=\"https://www.eurekalert.org/news-releases/1153831\" target=\"_blank\" rel=\"noopener\">University of Cambridge release via EurekAlert, Dec 4, 2026</a>).",
+   "Almost nine in 10 early-stage kidney cancers cause no symptoms, according to the researchers (<a href=\"https://news-medical.net/news/20261204/AI-tool-detects-every-case-of-kidney-cancer-from-CT-scans.aspx\" target=\"_blank\" rel=\"noopener\">News-Medical, Dec 4, 2026</a>).",
+   "Paper: McGough et al., \"Deep learning for kidney cancer screening using non-contrast computed tomography,\" <i>Nature Health</i>, Dec 4, 2026 (<a href=\"https://www.nature.com/articles/s44360-026-00223-w\" target=\"_blank\" rel=\"noopener\">Nature Health</a>). The researchers say more validation is needed before routine use (<a href=\"https://www.eurekalert.org/news-releases/1153831\" target=\"_blank\" rel=\"noopener\">University of Cambridge release via EurekAlert, Dec 4, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Sensitivity with small numbers: the rule of three",
+   "html": "<b>Sensitivity</b> is the share of real cancers a test catches. 13 of 13 is 100%, but a perfect score on a small sample does not prove the true rate is 100%. If a test truly missed, say, 10% of cancers, catching all 13 by luck would still happen about a quarter of the time (0.9<sup>13</sup> &asymp; 0.25). Statisticians use the <b>rule of three</b>: if something never happened in n tries, a 95% upper limit on its true rate is about 3 &divide; n. So the true miss rate could still be as high as about 3/13. Bigger trials shrink that window. Also ask about the other side: how many healthy kidneys were flagged (false alarms)? The release did not say."
+  },
+  "hook": {
+   "prompt": "Use the figures from the Cambridge release.",
+   "parts": [
+    {
+     "label": "(a) Counting cancers, benign tumours and other lesions together, what percent of the 26 findings did RADAR catch? Round to one decimal.",
+     "answer": 84.6,
+     "tol": 0.2,
+     "unit": "%"
+    },
+    {
+     "label": "(b) Rule of three: it missed 0 of 13 cancers. What is the approximate 95% upper limit on its true miss rate? Round to one decimal.",
+     "answer": 23.1,
+     "tol": 0.3,
+     "unit": "%"
+    },
+    {
+     "label": "(c) Using 4,000 participants, how many kidney cancers were found per 1,000 people screened? Two decimals.",
+     "answer": 3.25,
+     "tol": 0.05,
+     "unit": "per 1,000"
+    }
+   ],
+   "worked": "(a) Caught: 13 + 5 + 4 = 22. Total: 13 + 5 + 8 = 26. 22 &divide; 26 = <b>84.6%</b>. (b) 3 &divide; 13 = 0.231, so <b>23.1%</b>: the true miss rate could be anywhere from 0% to about 23%. (c) 13 &divide; 4,000 &times; 1,000 = <b>3.25 per 1,000</b>. Cancer is rare in a screening group, so even a small false-alarm rate could flag many healthy people, which is why a radiologist checks every flag."
+  },
+  "hides": "Thirteen cancers is a small number, so \"100%\" has a wide range of uncertainty. The release gives no false-alarm count or specificity. The 44% and 29% savings come from <b>computer simulations</b> of hypothetical screening pathways, not a real program. The tool was tested on one trial in one region of England. The 4,000 in part (c) rounds \"almost 4,000\".",
+  "evidence": "Moderate: a peer-reviewed paper in <i>Nature Health</i>, read through the university's release and a medical news site; the paper itself was not opened. It is a retrospective test on stored scans, not yet a prospective trial in patients' care.",
+  "investigate": "Open the <a href=\"https://www.nature.com/articles/s44360-026-00223-w\" target=\"_blank\" rel=\"noopener\">Nature Health paper</a> and look for a table of false positives or specificity. If 2% of 4,000 healthy people were wrongly flagged, how many extra scans would radiologists check?",
+  "related": [
+   {
+    "href": "index.html#detector",
+    "label": "Detector"
+   },
+   {
+    "href": "index.html#frontier",
+    "label": "Jagged frontier"
+   }
+  ],
+  "ask": [
+   "About 1,300 paired contrast and non-contrast CT scans; where they came from was not stated in the release.",
+   "Finding cancers and other lesions on scans from almost 4,000 screening-trial participants: 13 of 13 cancers, 5 of 5 benign tumours, 4 of 8 other lesions.",
+   "Partly: the method is published in Nature Health; whether code or model weights are public was not stated.",
+   "Yes, in the proposed pathway: radiologists review every AI-flagged scan. It is not in routine use yet.",
+   "A missed small lesion could delay a diagnosis for the patient; a false alarm means extra scans and worry. Who pays was not stated.",
+   "Not applicable yet; patients would rely on normal clinical follow-up and second reads.",
+   "Almost 4,000 trial participants so far; not yet used in routine care."
+  ]
+ },
+ {
+  "id": "australia-data-centre-power-bills-2026",
+  "week": "2026-12-06",
+  "side": "harm",
+  "date": "2026-12-03",
+  "title": "Modelling: Australian power bills could rise if AI data centre demand outruns new clean energy",
+  "summary": "An economic modelling report commissioned by a clean energy advocacy group estimates that if data centres add power demand faster than new renewable energy and storage are built, wholesale electricity prices in Australia could almost double by 2030, raising household bills. The harm is a projected risk, not a measured one.",
+  "numbers": [
+   "The modelling was done by Oxford Economics Australia and commissioned by the Carbon Zero Initiative, a clean energy advocacy group (<a href=\"https://www.abc.net.au/news/2026-12-03/ai-data-centres-household-electric-bills-modelling/107450680\" target=\"_blank\" rel=\"noopener\">ABC News (Australia), Dec 3, 2026</a>).",
+   "Its higher-end case assumes data centres need 5 gigawatts of additional power by 2030; the industry group Data Centres Australia estimates a total capacity of 3.9 gigawatts by 2030 (<a href=\"https://www.abc.net.au/news/2026-12-03/ai-data-centres-household-electric-bills-modelling/107450680\" target=\"_blank\" rel=\"noopener\">ABC News (Australia), Dec 3, 2026</a>).",
+   "Wholesale price in 2030: $168 per megawatt hour in the higher-demand scenario vs $98 in the lower-demand scenario (<a href=\"https://www.abc.net.au/news/2026-12-03/ai-data-centres-household-electric-bills-modelling/107450680\" target=\"_blank\" rel=\"noopener\">ABC News (Australia), Dec 3, 2026</a>).",
+   "Projected yearly bill increase in 2030 for a Queensland family of four: $800; Queenslander living alone: about $390; New South Wales: $110 for one person to $210 for four (<a href=\"https://www.abc.net.au/news/2026-12-03/ai-data-centres-household-electric-bills-modelling/107450680\" target=\"_blank\" rel=\"noopener\">ABC News (Australia), Dec 3, 2026</a>).",
+   "The model assumes the wholesale price is 40% of a household bill, and it does not include grid upgrade costs (<a href=\"https://www.abc.net.au/news/2026-12-03/ai-data-centres-household-electric-bills-modelling/107450680\" target=\"_blank\" rel=\"noopener\">ABC News (Australia), Dec 3, 2026</a>).",
+   "The federal government is working on rules requiring new data centres to bring their own energy supply; Data Centres Australia said the more useful question is how to make sure supply keeps pace (<a href=\"https://www.abc.net.au/news/2026-12-03/ai-data-centres-household-electric-bills-modelling/107450680\" target=\"_blank\" rel=\"noopener\">ABC News (Australia), Dec 3, 2026</a>)."
+  ],
+  "concept": {
+   "title": "A part of a whole: how a wholesale price change reaches your bill",
+   "html": "Your electricity bill has parts: the energy itself (the <b>wholesale</b> price), the poles and wires (network), and retail and other costs. If one part is a fraction f of the bill and that part rises by p%, the whole bill rises by about <b>f &times; p%</b>, as long as the other parts stay the same. This is a <b>weighted</b> change. Data centres matter because AI models run on huge numbers of chips that draw power around the clock. When demand grows faster than new supply, the grid leans on more expensive generators, and the wholesale price rises for everyone on that grid, not only for the data centres."
+  },
+  "hook": {
+   "prompt": "Use the modelling figures above. Part (c) is a made-up household.",
+   "parts": [
+    {
+     "label": "(a) Percent increase from $98 to $168 per megawatt hour? Round to one decimal.",
+     "answer": 71.4,
+     "tol": 0.2,
+     "unit": "%"
+    },
+    {
+     "label": "(b) If wholesale is 40% of a bill and only that part rises by your answer to (a), by what percent does the bill rise? Round to one decimal.",
+     "answer": 28.6,
+     "tol": 0.3,
+     "unit": "%"
+    },
+    {
+     "label": "(c) A made-up household pays $2,000 a year. What would it pay after the rise in (b)? Round to the nearest dollar.",
+     "answer": 2571,
+     "tol": 3,
+     "unit": "$"
+    }
+   ],
+   "worked": "(a) (168 &minus; 98) &divide; 98 = 70 &divide; 98 = <b>71.4%</b>. (b) 0.40 &times; 71.4% = <b>28.6%</b>. The report's own check says a 65% wholesale rise means \"more than a quarter\" on retail bills: 0.40 &times; 65% = 26%. (c) $2,000 &times; 1.286 = <b>$2,571</b>, about $571 more a year."
+  },
+  "hides": "This is a <b>scenario</b>, not a forecast of what will happen: it shows what could happen if demand outruns supply. The higher-end 5 GW assumption is above the industry's 3.9 GW estimate. The report was paid for by an advocacy group, and it leaves out grid upgrade costs. Data centres serve many uses besides AI. The currency is not stated in the article; it is an Australian report, so the figures are most likely Australian dollars.",
+  "evidence": "Preliminary: a commissioned economic model reported by one national news outlet; the report itself and its full assumptions were not opened.",
+  "investigate": "Look up your own electricity bill or your utility's rate page. What share of the bill is the energy charge? Use f &times; p% to estimate how much a 20% rise in the energy charge would change it.",
+  "related": [
+   {
+    "href": "index.html#datacenter",
+    "label": "Data center"
+   },
+   {
+    "href": "index.html#promptcost",
+    "label": "What does a prompt cost?"
+   }
+  ],
+  "ask": [
+   "Not applicable: this is about the electricity data centres use, not one AI model.",
+   "Not applicable: the modelling compares 2030 bills in a higher- and a lower-demand scenario.",
+   "Partly: results are reported, but the full model and assumptions were not in the coverage; grid upgrade costs are left out.",
+   "Unknown: no independent review was mentioned; the report was commissioned by an advocacy group.",
+   "If demand outruns supply, households and small businesses pay higher bills (modelled); if the model is wrong, the warning was too strong or too weak.",
+   "Through energy rules: federal and state energy ministers are debating requirements for data centres to bring their own energy.",
+   "Households and businesses on Australia's main electricity grid; no total given."
+  ]
+ },
+ {
   "id": "boulder-ai-wildfire-cameras-2026",
   "week": "2026-11-29",
   "side": "good",
