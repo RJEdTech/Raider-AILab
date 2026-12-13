@@ -5,6 +5,202 @@
    group: optional heading that replaces "Week of …" */
 window.RAIDER_NEWS = [
  {
+  "id": "ai-glioblastoma-regulators-2026",
+  "week": "2026-12-13",
+  "side": "good",
+  "date": "2026-12-08",
+  "title": "An AI tool helped scientists find a switch that slows the deadliest brain cancer in the lab",
+  "summary": "Researchers at EMBL, the German Cancer Research Center and the Wellcome Sanger Institute mapped more than a million glioblastoma cells and used an AI tool, scDORI, to find the molecular regulators that let tumor cells change identity. Turning up one of them, MYT1L, reduced that switching. The study is in <i>Nature</i>.",
+  "numbers": [
+   "The team studied tumors collected from 12 patients, more than 1 million glioblastoma cells in all (<a href=\"https://www.sciencedaily.com/releases/2026/12/261202080923.htm\" target=\"_blank\" rel=\"noopener\">EMBL release via ScienceDaily, Dec 8, 2026</a>).",
+   "The AI tool scDORI predicted regulators for all of the major tumor cell states; the researchers say they steered tumor cells by changing just a handful of regulators (<a href=\"https://www.sciencedaily.com/releases/2026/12/261202080923.htm\" target=\"_blank\" rel=\"noopener\">EMBL release via ScienceDaily, Dec 8, 2026</a>).",
+   "Increasing the regulator MYT1L in patient tumor cells reduced cell-state changes and malignant behavior, and mice given the modified tumors survived longer than those with unmodified tumors; no survival figures were given (<a href=\"https://www.sciencedaily.com/releases/2026/12/261202080923.htm\" target=\"_blank\" rel=\"noopener\">EMBL release via ScienceDaily, Dec 8, 2026</a>).",
+   "Paper: <a href=\"https://doi.org/10.1038/s41586-026-11177-0\" target=\"_blank\" rel=\"noopener\"><i>Nature</i>, 2026, DOI 10.1038/s41586-026-11177-0</a>. The release says use in patients may still be a long way off (<a href=\"https://www.sciencedaily.com/releases/2026/12/261202080923.htm\" target=\"_blank\" rel=\"noopener\">EMBL release via ScienceDaily, Dec 8, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Finding a few switches in a giant table",
+   "html": "Single-cell sequencing measures thousands of genes in each of a million cells, giving a table with billions of numbers. No person can scan that. A model can look for <b>patterns</b>: which genes rise and fall together as cells change state, and which regulators seem to drive them. But a pattern is a <b>correlation</b>, not proof. The scientists then did the key step: they <b>tested</b> a predicted regulator by changing it in real tumor cells and in mice. AI narrowed thousands of possibilities to a few; experiments checked them."
+  },
+  "hook": {
+   "prompt": "Use the release figures, plus clearly labeled teaching assumptions in (b) and (c).",
+   "parts": [
+    {
+     "label": "(a) About how many cells per patient is \"1 million cells from 12 patients\"? Nearest whole number.",
+     "answer": 83333,
+     "tol": 100,
+     "unit": "cells"
+    },
+    {
+     "label": "(b) If each of 1,000,000 cells is measured for 20,000 genes (assumption), how many numbers are in the table, in billions?",
+     "answer": 20,
+     "tol": 0.1,
+     "unit": "billion"
+    },
+    {
+     "label": "(c) If 100 candidate regulators had to be tested two at a time (assumption), how many different pairs are there?",
+     "answer": 4950,
+     "tol": 0,
+     "unit": "pairs"
+    }
+   ],
+   "worked": "(a) 1,000,000 &divide; 12 = <b>83,333</b> cells per patient on average (the paper says \"more than\" 1 million). (b) 10<sup>6</sup> &times; 2 &times; 10<sup>4</sup> = 2 &times; 10<sup>10</sup> = <b>20 billion</b> numbers. (c) 100 &times; 99 &divide; 2 = <b>4,950</b> pairs. Testing each pair in a lab would take years, which is why a model that ranks the best few to test first helps."
+  },
+  "hides": "Twelve patients is a small sample of a disease that varies a lot from person to person. The mouse result is given without numbers. \"AI reveals\" is a headline: the tool predicted, and people designed and ran the experiments that showed the effect. This is lab and mouse research, not a treatment.",
+  "evidence": "Moderate to strong for a lab finding: peer-reviewed in <i>Nature</i> with experimental tests, read through the institute's release; the paper itself was not opened. Early stage: no patient has been treated.",
+  "investigate": "Open the <a href=\"https://doi.org/10.1038/s41586-026-11177-0\" target=\"_blank\" rel=\"noopener\">Nature paper</a> and find the \"Data availability\" and \"Code availability\" sections. Could another lab check the AI's predictions?",
+  "related": [
+   {
+    "href": "index.html#frontier",
+    "label": "The jagged frontier"
+   },
+   {
+    "href": "index.html#coauthor",
+    "label": "Co-author with AI"
+   }
+  ],
+  "ask": [
+   "Single-cell data from more than 1 million glioblastoma cells from 12 patients' tumors; other training data not stated in the release.",
+   "Whether its predicted regulators changed tumor cell states when tested in patient cells and mice; accuracy numbers were not in the release.",
+   "Partly: the method is published in Nature; whether the code is public was not stated in the release.",
+   "Yes: researchers tested the AI's predictions in lab experiments before claiming a result.",
+   "A wrong prediction wastes lab time and money; no patients are treated with it, and who pays for research errors is not stated.",
+   "Not applicable: it makes no decisions about people.",
+   "Tumor samples from 12 patients so far; no patients treated."
+  ]
+ },
+ {
+  "id": "eedi-ai-tutor-trial-2026",
+  "week": "2026-12-13",
+  "side": "both",
+  "date": "2026-12-10",
+  "title": "AI math tutor trial: students fixed more mistakes, but test scores did not rise",
+  "summary": "In a randomized trial with 1,179 students in 10 UK secondary schools, an AI tutor built by the startup Eedi with Google DeepMind helped students get more follow-up questions right after a mistake, about as well as human tutors. But it did not raise scores on a later standardized math test, and a few AI errors reached students.",
+  "numbers": [
+   "1,179 students in 10 UK public secondary schools, April to July, one 30 to 35 minute class period a week with a teacher present (<a href=\"https://keyt.com/news/2026/12/10/5-things-you-should-know-about-new-ai-tutor-study/\" target=\"_blank\" rel=\"noopener\">The 74 via KEYT, Dec 10, 2026</a>).",
+   "After a wrong answer, students were randomly given standard in-app help, a live human tutor, an AI tutor whose every message a human approved, or an AI tutor with personalized context (<a href=\"https://keyt.com/news/2026/12/10/5-things-you-should-know-about-new-ai-tutor-study/\" target=\"_blank\" rel=\"noopener\">The 74 via KEYT, Dec 10, 2026</a>).",
+   "Students answered follow-up questions correctly 56% to 58% of the time with any tutoring, AI or human, versus 43% with standard help (<a href=\"https://keyt.com/news/2026/12/10/5-things-you-should-know-about-new-ai-tutor-study/\" target=\"_blank\" rel=\"noopener\">The 74 via KEYT, Dec 10, 2026</a>).",
+   "On the Star Maths test (916 students took both tests), tutoring did not improve scores over standard help (<a href=\"https://keyt.com/news/2026/12/10/5-things-you-should-know-about-new-ai-tutor-study/\" target=\"_blank\" rel=\"noopener\">The 74 via KEYT, Dec 10, 2026</a>).",
+   "Human tutors approved 94.7% of the AI's draft messages without changes; 11 AI messages had false math statements and 7 reached students; human tutors' messages had 7 math errors (<a href=\"https://keyt.com/news/2026/12/10/5-things-you-should-know-about-new-ai-tutor-study/\" target=\"_blank\" rel=\"noopener\">The 74 via KEYT, Dec 10, 2026</a>).",
+   "About one in five students never replied when a tutor popped up; boys did worse with tutoring, a finding the researchers call tentative (<a href=\"https://keyt.com/news/2026/12/10/5-things-you-should-know-about-new-ai-tutor-study/\" target=\"_blank\" rel=\"noopener\">The 74 via KEYT, Dec 10, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Percentage points, relative change, and what a test measures",
+   "html": "Going from 43% to 56% is a gain of 13 <b>percentage points</b>, but a <b>relative</b> gain of 30%, because 13 is 30% of 43. Both are true, so always check which one a headline uses. The bigger lesson is <b>what was scored</b>. The tutor was scored on the very next question, right after help, and it won. A later standardized test asks whether learning lasted and transferred, and there the advantage disappeared. A tool can look great on the score it is closest to and do nothing on the one that matters most."
+  },
+  "hook": {
+   "prompt": "Use the figures reported by The 74.",
+   "parts": [
+    {
+     "label": "(a) Using 56% for tutoring and 43% for standard help, how many percentage points higher is tutoring?",
+     "answer": 13,
+     "tol": 0.1,
+     "unit": "points"
+    },
+    {
+     "label": "(b) What is that as a relative (percent) increase over 43%? One decimal.",
+     "answer": 30.2,
+     "tol": 0.2,
+     "unit": "%"
+    },
+    {
+     "label": "(c) What percent of the AI's false math messages reached students (7 of 11)? One decimal.",
+     "answer": 63.6,
+     "tol": 0.2,
+     "unit": "%"
+    }
+   ],
+   "worked": "(a) 56 &minus; 43 = <b>13 percentage points</b>. (b) 13 &divide; 43 = 0.302, so <b>30.2%</b> higher. (c) 7 &divide; 11 = <b>63.6%</b>. So the human check caught only about a third of the AI's math errors, even while approving 94.7% of messages unchanged. Approving most messages fast is exactly when errors slip through."
+  },
+  "hides": "The headline win is on the next question, not on lasting learning. The article does not say whether the study is peer reviewed, and the data were released by the company that makes the tutor. Results for boys and for lower-achieving students are early and tentative. The human tutors also made math errors, so \"AI made errors\" is not the whole comparison.",
+  "evidence": "Moderate: a randomized controlled trial with over 1,000 students, but reported by one outlet from the developer's own released data; no journal paper was linked.",
+  "investigate": "Browse the <a href=\"https://scale.stanford.edu/ai/repository/student\" target=\"_blank\" rel=\"noopener\">Stanford SCALE repository of AI-in-education studies</a>. Find one more study of an AI tutor. What was it scored on: the next question, a later test, or something else?",
+  "related": [
+   {
+    "href": "index.html#learnwith",
+    "label": "Learn with it, not from it"
+   },
+   {
+    "href": "index.html#scorebot",
+    "label": "Score the Bot"
+   }
+  ],
+  "ask": [
+   "Not public: the coverage says Eedi built it with Google DeepMind but does not describe the model or its training data.",
+   "Whether students got the next question right after help (56% to 58% vs 43%), and a later Star Maths test, where it showed no gain.",
+   "Partly: the company released conversation-level results; the model itself is not public.",
+   "In one version a human tutor approved every AI message (94.7% unchanged); a teacher was in the room for all sessions.",
+   "Students can learn a wrong method: 7 false math statements reached students. Schools pay in class time.",
+   "Not applicable: no decisions about students; they can ask the teacher in the room.",
+   "1,179 students in this trial; a later trial had more than 15,000."
+  ]
+ },
+ {
+  "id": "delhi-court-ai-judicial-order-2026",
+  "week": "2026-12-13",
+  "side": "harm",
+  "date": "2026-12-10",
+  "dateLabel": "High Court action, Dec 10, 2026",
+  "title": "A court order with a leftover \"[Insert ...]\" line: India's Delhi High Court asks whether AI wrote it",
+  "summary": "The Delhi High Court asked a trial judge to explain an order that contained an unfilled drafting placeholder, and asked whether artificial intelligence or a stenographer was to blame. AI use is suspected, not confirmed (checked Dec 13, 2026).",
+  "numbers": [
+   "A trial court order dated Nov 17, 2026 contained the unfilled text \"[Insert any further submissions of the Ld. Addl. PP / Ld. Counsel for the complainant.]\" (<a href=\"https://medianama.com/2026/12/223-delhi-high-court-ai-in-judicial-order-explanation\" target=\"_blank\" rel=\"noopener\">MediaNama, Dec 11, 2026</a>).",
+   "On Dec 10, 2026, Justice Girish Kathpalia of the Delhi High Court wrote: \"Either, it is the use of artificial intelligence or the stenographer was used beyond permissible limits\" (<a href=\"https://medianama.com/2026/12/223-delhi-high-court-ai-in-judicial-order-explanation\" target=\"_blank\" rel=\"noopener\">MediaNama, Dec 11, 2026</a>).",
+   "The trial judge must explain in a sealed cover within one week; trial proceedings are paused; the next hearing is Jan 20, 2027 (<a href=\"https://medianama.com/2026/12/223-delhi-high-court-ai-in-judicial-order-explanation\" target=\"_blank\" rel=\"noopener\">MediaNama, Dec 11, 2026</a>).",
+   "The High Court has neither confirmed that AI was used nor set aside the order (<a href=\"https://medianama.com/2026/12/223-delhi-high-court-ai-in-judicial-order-explanation\" target=\"_blank\" rel=\"noopener\">MediaNama, Dec 11, 2026</a>).",
+   "A public database lists 2,419 court and tribunal decisions worldwide that dealt with AI-generated errors such as fake citations, since 2023 (<a href=\"https://www.damiencharlotin.com/hallucinations/\" target=\"_blank\" rel=\"noopener\">AI Hallucination Cases database, last updated Dec 12, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Why a small error rate matters at court scale",
+   "html": "Text generators produce fluent drafts, including <b>template slots</b> and invented citations that look real. A careful reader catches most of them, but not all. If each document has a small chance of an uncaught error, the expected number of errors is <b>documents &times; error rate &times; miss rate</b>. Courts issue huge numbers of orders, so even rare slips add up. And a court order is not just text: it decides what happens to real people, which is why the higher court paused the case."
+  },
+  "hook": {
+   "prompt": "Part (a) uses the dates reported. Parts (b) and (c) use clearly made-up teaching numbers.",
+   "parts": [
+    {
+     "label": "(a) How many days passed from the Nov 17 order to the High Court's Dec 10 action?",
+     "answer": 23,
+     "tol": 0,
+     "unit": "days"
+    },
+    {
+     "label": "(b) If the 2,419 decisions span 44 months (assumption), about how many per month is that? One decimal.",
+     "answer": 55,
+     "tol": 0.2,
+     "unit": "per month"
+    },
+    {
+     "label": "(c) Made-up: a court issues 500 orders a month; 1% contain an AI slip; reviewers catch 90%. How many slips get through in a year?",
+     "answer": 6,
+     "tol": 0,
+     "unit": "orders"
+    }
+   ],
+   "worked": "(a) November has 30 days: 30 &minus; 17 = 13 days left in November, plus 10 in December = <b>23 days</b>. (b) 2,419 &divide; 44 = <b>55.0</b> a month, and these are only the cases someone found and reported. (c) 500 &times; 12 = 6,000 orders; 1% = 60 slips; 10% missed = <b>6</b> orders a year with an uncaught error, from one court."
+  },
+  "hides": "No one has shown that AI wrote this order; the High Court named a stenographer as the other possibility. The database counts only cases where a court addressed AI errors, mostly in lawyers' filings, not in judges' orders, and it is a volunteer project that says it is a work in progress. The details of the underlying criminal case are left out on purpose.",
+  "evidence": "Preliminary: one news report of a court order (the order PDF was not opened); suspected, not established (checked Dec 13, 2026). The database count was read on its own site.",
+  "investigate": "Open the <a href=\"https://www.damiencharlotin.com/hallucinations/\" target=\"_blank\" rel=\"noopener\">AI Hallucination Cases database</a>. Filter by your country. How many cases are listed, and how many involved a lawyer versus a person representing themselves?",
+  "related": [
+   {
+    "href": "index.html#blackbox",
+    "label": "Can you see why?"
+   },
+   {
+    "href": "index.html#coauthor",
+    "label": "Co-author with AI"
+   }
+  ],
+  "ask": [
+   "Unknown: the court has not confirmed AI was used, or which tool.",
+   "Unknown.",
+   "No: the High Court has asked the trial judge to explain in a sealed cover how the order was drafted.",
+   "A judge is supposed to read and sign every order; the leftover placeholder suggests that check was missed.",
+   "The people in the case: the order is under review and trial proceedings are paused (checked Dec 13, 2026).",
+   "Yes: a party took it to the Delhi High Court, which is reviewing it; next hearing Jan 20, 2027.",
+   "Unknown for this court; a public database lists 2,419 court decisions worldwide that dealt with AI-made errors."
+  ]
+ },
+ {
   "id": "cambridge-ai-kidney-cancer-ct-2026",
   "week": "2026-12-06",
   "side": "good",
