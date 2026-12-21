@@ -5,6 +5,204 @@
    group: optional heading that replaces "Week of …" */
 window.RAIDER_NEWS = [
  {
+  "id": "ai-predicted-superconductor-2026",
+  "week": "2026-12-20",
+  "date": "2026-12-16",
+  "title": "An AI model predicted a new superconductor's temperature, and a lab measurement came within 0.05 degrees",
+  "summary": "A Cornell-built model screened about 185,000 known crystal structures and flagged more than 1,000 possible superconductors. Princeton chemists made one, PtPb<sub>3</sub>Bi, and measured its transition temperature at 2.98 K, close to the predicted 2.93 K. Three related compounds also turned out to be superconductors.",
+  "numbers": [
+   "Cornell researchers built GP-Tc, a statistical model trained on a century of published superconductivity measurements, and used it to screen about 185,000 inorganic crystal structures (<a href=\"https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors\" target=\"_blank\" rel=\"noopener\">Cornell Chronicle, Dec 16, 2026</a>; <a href=\"https://www.eurekalert.org/news-releases/1155648\" target=\"_blank\" rel=\"noopener\">EurekAlert, Dec 16, 2026</a>).",
+   "It flagged more than 1,000 candidates predicted to superconduct above 10 K that had no prior superconductivity report (<a href=\"https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors\" target=\"_blank\" rel=\"noopener\">Cornell Chronicle, Dec 16, 2026</a>).",
+   "Princeton chemists chose one candidate, PtPb<sub>3</sub>Bi, grew a crystal and measured it: predicted 2.93 K, measured 2.98 K (<a href=\"https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors\" target=\"_blank\" rel=\"noopener\">Cornell Chronicle, Dec 16, 2026</a>; <a href=\"https://interestingengineering.com/science/new-superconductor-family-predicted-transition-temperature\" target=\"_blank\" rel=\"noopener\">Interesting Engineering, Dec 17, 2026</a>).",
+   "Swapping platinum for gold, palladium or rhodium in the same structure gave three more superconductors, reported in <i>Chemistry of Materials</i> in August (<a href=\"https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors\" target=\"_blank\" rel=\"noopener\">Cornell Chronicle, Dec 16, 2026</a>).",
+   "Of 67 features, four predicted transition temperatures nearly as well as all of them; the strongest was the difference in electron affinity between neighboring atoms, along with their distance apart (<a href=\"https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors\" target=\"_blank\" rel=\"noopener\">Cornell Chronicle, Dec 16, 2026</a>).",
+   "The model is open to any lab through a public web interface. Paper: <a href=\"https://www.nature.com/articles/s41563-026-02819-9\" target=\"_blank\" rel=\"noopener\"><i>Nature Materials</i>, Dec 16, 2026, DOI 10.1038/s41563-026-02819-9</a> (not opened)."
+  ],
+  "concept": {
+   "title": "Screening a haystack, then checking one needle",
+   "html": "A model that ranks 185,000 materials cannot prove any of them works. What it can do is <b>narrow the search</b>: it flagged about 0.5% of the structures as worth a look. People then chose a candidate, made it and measured it. That is the right order: the model's output is a <b>prediction</b>, and an experiment is the check. A close match on one material is encouraging, but to know how good the model is you would need to test many of its picks and count the misses, its <b>error rate</b>. Because this model uses a small set of understandable features, scientists can also see <i>why</i> it ranks a material highly."
+  },
+  "hook": {
+   "prompt": "Use the reported numbers, plus one labeled assumption in (c).",
+   "parts": [
+    {
+     "label": "(a) What percent of the 185,000 structures were flagged (use 1,000 candidates)? Two decimals.",
+     "answer": 0.54,
+     "tol": 0.01,
+     "unit": "%"
+    },
+    {
+     "label": "(b) Percent error of the prediction for PtPb<sub>3</sub>Bi (2.93 K predicted, 2.98 K measured). Two decimals.",
+     "answer": 1.68,
+     "tol": 0.02,
+     "unit": "%"
+    },
+    {
+     "label": "(c) If one lab needs 2 weeks to make and test each candidate (assumption), how many years would 1,000 candidates take, one at a time? One decimal (52 weeks per year).",
+     "answer": 38.5,
+     "tol": 0.1,
+     "unit": "years"
+    }
+   ],
+   "worked": "(a) 1,000 &divide; 185,000 = 0.0054 = <b>0.54%</b>. (b) 0.05 &divide; 2.98 = <b>1.68%</b>. (c) 2,000 weeks &divide; 52 = <b>38.5 years</b>. That is why a public tool that lets many labs test candidates matters, and why ranking the best few first helps."
+  },
+  "hides": "Only one of the more than 1,000 candidates was tested in these reports; the rest are predictions. 2.98 K is less than 3 degrees above absolute zero, so this is not a room-temperature superconductor and needs extreme cooling. \"First quantitative agreement\" is the university's own claim. One close hit does not tell us how often the model is wrong.",
+  "evidence": "Moderate to strong for the single result: peer-reviewed in <i>Nature Materials</i> with an experimental measurement, read through the university release and a science news site; the paper was not opened. The Tc values of the three related compounds were not given in the sources read.",
+  "investigate": "Read the <a href=\"https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors\" target=\"_blank\" rel=\"noopener\">Cornell release</a>. List each step that a person did and each step the model did. Where would an error have been caught?",
+  "related": [
+   {
+    "href": "index.html#frontier",
+    "label": "The jagged frontier: which tasks should you hand to AI?"
+   },
+   {
+    "href": "index.html#coauthor",
+    "label": "Co-author with AI"
+   }
+  ],
+  "side": "good",
+  "ask": [
+   "A century of published superconductivity measurements plus crystal-structure descriptions; the exact number of materials was not stated in the release.",
+   "How well it predicts transition temperatures; its 2.93 K prediction for PtPb3Bi matched the measured 2.98 K. Full accuracy statistics are in the paper, which was not opened.",
+   "Partly: it is a statistical model built on features people can inspect (4 of 67 did most of the work), and anyone can try it through a public web interface.",
+   "Yes: a Princeton chemist chose the candidate, and her team grew the crystal and measured it before any claim was made.",
+   "A lab spends time and materials on a compound that does not superconduct; the research lab and its funders pay. No one else is harmed.",
+   "Not applicable: it makes no decisions about people.",
+   "Any lab that uses the public tool; 185,000 structures were screened and more than 1,000 flagged. The number of users is unknown."
+  ]
+ },
+ {
+  "id": "wsj-face-recognition-wrongful-arrests-2026",
+  "week": "2026-12-20",
+  "side": "harm",
+  "date": "2026-12-17",
+  "title": "Investigation: at least 16 Americans were wrongly arrested after facial recognition pointed police to the wrong person",
+  "summary": "A Wall Street Journal investigation, as summarized by other outlets, found at least 16 people in the US arrested in recent years after a face-recognition match named the wrong person. Police guidance treats a match as a lead, not proof, but in the known cases officers arrested people without independent evidence. Several lawsuits are pending, and their claims are allegations.",
+  "numbers": [
+   "At least 16 Americans were wrongly arrested in recent years after facial recognition software pointed to the wrong person, a count from criminal-justice groups cited by the Wall Street Journal on Dec 17, 2026 (<a href=\"https://aiweekly.co/alerts/wsj-16-americans-wrongly-arrested-after-faulty-ai-face-matches\" target=\"_blank\" rel=\"noopener\">AI Weekly summary, Dec 17, 2026</a>; <a href=\"https://petapixel.com/2026/12/17/police-are-wrongfully-arresting-people-due-to-flawed-ai-facial-recognition/\" target=\"_blank\" rel=\"noopener\">PetaPixel, Dec 17, 2026</a>).",
+   "In the known cases, police arrested the person without independently linking them to the crime, although police are usually told to check every match (<a href=\"https://aiweekly.co/alerts/wsj-16-americans-wrongly-arrested-after-faulty-ai-face-matches\" target=\"_blank\" rel=\"noopener\">AI Weekly summary, Dec 17, 2026</a>; <a href=\"https://forklog.com/en/wsj-ai-facial-recognition-errors-lead-to-arrests-of-16-innocent-people-in-the-us/\" target=\"_blank\" rel=\"noopener\">ForkLog, Dec 18, 2026</a>).",
+   "In roughly half of the cases, the face match also shaped photo lineups shown to witnesses (<a href=\"https://aiweekly.co/alerts/wsj-16-americans-wrongly-arrested-after-faulty-ai-face-matches\" target=\"_blank\" rel=\"noopener\">AI Weekly summary, Dec 17, 2026</a>; <a href=\"https://forklog.com/en/wsj-ai-facial-recognition-errors-lead-to-arrests-of-16-innocent-people-in-the-us/\" target=\"_blank\" rel=\"noopener\">ForkLog, Dec 18, 2026</a>).",
+   "In one Florida case, the software reported a 93% match; the charges were later dropped (<a href=\"https://forklog.com/en/wsj-ai-facial-recognition-errors-lead-to-arrests-of-16-innocent-people-in-the-us/\" target=\"_blank\" rel=\"noopener\">ForkLog, Dec 18, 2026</a>).",
+   "People spent from about two weeks to six months in jail in reported cases (<a href=\"https://petapixel.com/2026/12/17/police-are-wrongfully-arresting-people-due-to-flawed-ai-facial-recognition/\" target=\"_blank\" rel=\"noopener\">PetaPixel, Dec 17, 2026</a>; <a href=\"https://forklog.com/en/wsj-ai-facial-recognition-errors-lead-to-arrests-of-16-innocent-people-in-the-us/\" target=\"_blank\" rel=\"noopener\">ForkLog, Dec 18, 2026</a>).",
+   "Lawsuits are pending: one filed in June with ACLU support, and in November a federal judge allowed another to go forward against a detective (alleged; no final ruling as of Dec 20, 2026) (<a href=\"https://forklog.com/en/wsj-ai-facial-recognition-errors-lead-to-arrests-of-16-innocent-people-in-the-us/\" target=\"_blank\" rel=\"noopener\">ForkLog, Dec 18, 2026</a>; <a href=\"https://aiweekly.co/alerts/wsj-16-americans-wrongly-arrested-after-faulty-ai-face-matches\" target=\"_blank\" rel=\"noopener\">AI Weekly summary, Dec 17, 2026</a>)."
+  ],
+  "concept": {
+   "title": "A \"93% match\" is not a 93% chance",
+   "html": "Face recognition gives a <b>similarity score</b>: how alike two face images look to the model. It is not the probability that the person committed the crime. When police search a database of millions of photos, even a tiny false-match rate produces several lookalikes. If the real person is not in the database at all, <b>every</b> hit is wrong. That is the <b>base rate</b> problem: the more faces you search, the more chances for a confident-looking wrong answer. A match can be a lead; it takes other evidence to show it is the right person."
+  },
+  "hook": {
+   "prompt": "Made-up teaching numbers: a database of 5,000,000 photos, and each photo of a different person has a 1 in 1,000,000 chance of scoring above the match threshold. Part (c) uses the reported count.",
+   "parts": [
+    {
+     "label": "(a) How many false matches would you expect from one search?",
+     "answer": 5,
+     "tol": 0,
+     "unit": "false matches"
+    },
+    {
+     "label": "(b) If the real person is in the database and always matches too, what is the chance that one particular match is the right person? One decimal.",
+     "answer": 16.7,
+     "tol": 0.1,
+     "unit": "%"
+    },
+    {
+     "label": "(c) If roughly half of the 16 known cases involved a tainted photo lineup, about how many is that?",
+     "answer": 8,
+     "tol": 0,
+     "unit": "cases"
+    }
+   ],
+   "worked": "(a) 5,000,000 &times; 1/1,000,000 = <b>5</b> false matches. (b) 1 right + 5 wrong = 6 matches, so 1 &divide; 6 = <b>16.7%</b>. Even a very accurate system gives mostly wrong names when it searches millions of faces. (c) 16 &divide; 2 = <b>8</b>."
+  },
+  "hides": "16 is a floor: departments do not always record when face recognition was used, so the real number is unknown. The count comes from advocacy and criminal-justice groups. The vendors, their accuracy and the total number of searches were not reported, so the error rate per search is unknown. People named in the coverage are private individuals and are not named here.",
+  "evidence": "Moderate: a major newspaper investigation, but the Wall Street Journal article itself (paywalled) was not opened; figures come from three summaries, one of them an opinion piece and one machine-translated. The lawsuits are pending, and their claims are allegations (checked Dec 20, 2026). Summaries differ slightly on which agencies were sued.",
+  "investigate": "Search for the NIST Face Recognition Technology Evaluation (FRTE) results. How do false-match rates differ between algorithms, and between groups of people?",
+  "related": [
+   {
+    "href": "index.html#blackbox",
+    "label": "Can you see why? Training data, black boxes and appeals"
+   },
+   {
+    "href": "index.html#detector",
+    "label": "The AI detector flagged an essay. Was it really AI?"
+   }
+  ],
+  "ask": [
+   "Not public: the coverage did not name the vendors or describe their training photos.",
+   "Not public in the coverage; match scores like the 93% in one case measure similarity, not the chance the person is guilty.",
+   "No: reports say departments sometimes did not record that face recognition was used at all.",
+   "Supposed to: police guidance treats a match as a lead, but in the known cases arrests came without independent evidence.",
+   "The wrongly arrested person pays first, with two weeks to six months in jail in reported cases; lawsuits are pending (alleged; checked Dec 20, 2026).",
+   "Not directly: people cleared themselves after arrest, when charges were dropped, and some are suing.",
+   "Anyone whose photo is in a searchable database; the number of people and searches is not public. At least 16 known wrongful arrests."
+  ]
+ },
+ {
+  "id": "openai-per-query-energy-water-2026",
+  "week": "2026-12-20",
+  "side": "both",
+  "date": "2026-12-09",
+  "title": "OpenAI publishes how much electricity and water a ChatGPT answer uses: tiny for a typical question, much more on average",
+  "summary": "OpenAI released its first estimates of energy and water per ChatGPT query. A typical (median) answer used 0.33 watt-hours, but the average was almost nine times higher because some requests use far more. Per-query use fell over four months, but the study was written by the company, covers about a quarter of its computing and leaves out training.",
+  "numbers": [
+   "Electricity per query: median 0.33 Wh, average 2.9 Wh (company-reported, July 2026 data; <a href=\"https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/\" target=\"_blank\" rel=\"noopener\">ABC News via 6abc, Dec 11, 2026</a>; <a href=\"https://smartwatermagazine.com/news/smart-water-magazine/openai-says-generating-the-power-for-a-chatgpt-query-at-us-data-centres-used-a-median-of-0-91-millilitres-of-water-and-an-average-of-11\" target=\"_blank\" rel=\"noopener\">Smart Water Magazine, Dec 10, 2026</a>).",
+   "Water used on site at data centers per query: median 0.002 mL, average 0.97 mL (company-reported; <a href=\"https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/\" target=\"_blank\" rel=\"noopener\">ABC News via 6abc, Dec 11, 2026</a>; <a href=\"https://smartwatermagazine.com/news/smart-water-magazine/openai-says-generating-the-power-for-a-chatgpt-query-at-us-data-centres-used-a-median-of-0-91-millilitres-of-water-and-an-average-of-11\" target=\"_blank\" rel=\"noopener\">Smart Water Magazine, Dec 10, 2026</a>).",
+   "Water used to generate the electricity, US sites: median 0.91 mL, average 11 mL per query (company-reported; <a href=\"https://smartwatermagazine.com/news/smart-water-magazine/openai-says-generating-the-power-for-a-chatgpt-query-at-us-data-centres-used-a-median-of-0-91-millilitres-of-water-and-an-average-of-11\" target=\"_blank\" rel=\"noopener\">Smart Water Magazine, Dec 10, 2026</a>).",
+   "From March to July 2026, average electricity per query fell 27% and on-site water about 49% (company-reported; <a href=\"https://smartwatermagazine.com/news/smart-water-magazine/openai-says-generating-the-power-for-a-chatgpt-query-at-us-data-centres-used-a-median-of-0-91-millilitres-of-water-and-an-average-of-11\" target=\"_blank\" rel=\"noopener\">Smart Water Magazine, Dec 10, 2026</a>; <a href=\"https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/\" target=\"_blank\" rel=\"noopener\">ABC News via 6abc, Dec 11, 2026</a>).",
+   "Left out: training the models, API traffic, building data centers and making chips; the sample covers just over a quarter of OpenAI's inference capacity for one month, and rented capacity is missing (<a href=\"https://smartwatermagazine.com/news/smart-water-magazine/openai-says-generating-the-power-for-a-chatgpt-query-at-us-data-centres-used-a-median-of-0-91-millilitres-of-water-and-an-average-of-11\" target=\"_blank\" rel=\"noopener\">Smart Water Magazine, Dec 10, 2026</a>; <a href=\"https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/\" target=\"_blank\" rel=\"noopener\">ABC News via 6abc, Dec 11, 2026</a>).",
+   "OpenAI wrote the study; one outside scientist read drafts of the method without access to the data or code (<a href=\"https://smartwatermagazine.com/news/smart-water-magazine/openai-says-generating-the-power-for-a-chatgpt-query-at-us-data-centres-used-a-median-of-0-91-millilitres-of-water-and-an-average-of-11\" target=\"_blank\" rel=\"noopener\">Smart Water Magazine, Dec 10, 2026</a>; <a href=\"https://beyondtmrw.org/article/openai-puts-a-number-on-ai-s-water-and-power-use-and-admits-what-it-leaves-out\" target=\"_blank\" rel=\"noopener\">Beyond Tomorrow, Dec 10, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Median vs mean: when a few requests use most of the energy",
+   "html": "The <b>median</b> is the middle request: half use less, half use more. The <b>mean</b> (average) adds everything up and divides by the count, so a few very large requests (long reasoning, images, code) pull it up. Here the mean is almost nine times the median, a sign of a <b>right-skewed</b> distribution. Which number matters depends on the question: the median describes a typical answer, but the <b>mean times the number of queries</b> gives the total electricity the grid must supply. Lower energy per query can still mean higher total use if the number of queries grows faster."
+  },
+  "hook": {
+   "prompt": "Use the company-reported figures. Part (b) uses a made-up volume of 1 billion queries a day.",
+   "parts": [
+    {
+     "label": "(a) The average (2.9 Wh) is how many times the median (0.33 Wh)? Two decimals.",
+     "answer": 8.79,
+     "tol": 0.01,
+     "unit": "times"
+    },
+    {
+     "label": "(b) At the average 2.9 Wh, how many megawatt-hours would 1 billion queries use in a day? (1 MWh = 1,000,000 Wh)",
+     "answer": 2900,
+     "tol": 0,
+     "unit": "MWh"
+    },
+    {
+     "label": "(c) The average fell 27% from March to July to reach 2.9 Wh. What was it in March? Two decimals.",
+     "answer": 3.97,
+     "tol": 0.01,
+     "unit": "Wh"
+    }
+   ],
+   "worked": "(a) 2.9 &divide; 0.33 = <b>8.79</b>. (b) 10<sup>9</sup> &times; 2.9 Wh = 2.9 &times; 10<sup>9</sup> Wh = <b>2,900 MWh</b> a day (using the median would give only 330 MWh, a very different headline). (c) 2.9 &divide; (1 &minus; 0.27) = 2.9 &divide; 0.73 = <b>3.97 Wh</b>. Dividing, not multiplying by 1.27, reverses a percent drop."
+  },
+  "hides": "These are the company's own estimates, from one month and about a quarter of its computing; there is no independent audit. Training energy is excluded and OpenAI advises not adding it in. Per-query figures can fall while total use rises with more users. Water used where water is scarce matters more than the same amount elsewhere, and a national median hides that.",
+  "evidence": "Preliminary: a company-written report (Dec 9, 2026) with limited outside review, read through three news reports; OpenAI's page and PDF were not opened. The billion-queries-a-day volume in the hook is made up.",
+  "investigate": "Look up your state's electricity mix on the <a href=\"https://www.eia.gov/state/\" target=\"_blank\" rel=\"noopener\">EIA state energy profiles</a>. How might the water and carbon per query change if the data center ran on your state's grid?",
+  "related": [
+   {
+    "href": "index.html#promptcost",
+    "label": "What does one AI prompt cost?"
+   },
+   {
+    "href": "index.html#datacenter",
+    "label": "Who pays for the data center? The headline and the math"
+   }
+  ],
+  "ask": [
+   "ChatGPT's training data are not public; this study measured the energy and water used to answer questions, not to train the model.",
+   "Energy and water per query (median 0.33 Wh); the study did not measure answer quality.",
+   "Partly: OpenAI published its method and figures, but not the raw data or code, and the sample covers just over a quarter of its computing.",
+   "Partly: one outside scientist read drafts of the method without the data or code; the company wrote the study itself.",
+   "If the figures are too low, grids and water systems near data centers bear the cost, and total use can grow as queries grow; who pays is not stated.",
+   "Not described in the coverage.",
+   "Everyone who uses ChatGPT; the coverage read did not give a user count."
+  ]
+ },
+ {
   "id": "ai-glioblastoma-regulators-2026",
   "week": "2026-12-13",
   "side": "good",
