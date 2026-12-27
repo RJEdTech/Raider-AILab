@@ -5,6 +5,202 @@
    group: optional heading that replaces "Week of …" */
 window.RAIDER_NEWS = [
  {
+  "id": "clinical-arena-ai-guidelines-doctors-2026",
+  "week": "2026-12-27",
+  "date": "2026-12-17",
+  "side": "good",
+  "title": "Doctors answered medical questions more accurately and more safely with an AI assistant that cited official guidelines",
+  "summary": "In a randomized study, 156 UK doctors answered written patient cases, sometimes with an AI assistant that found and quoted the relevant clinical guidelines, sometimes by searching themselves. With the assistant, more answers were fully correct and fewer were unsafe. It is a preprint, not yet peer-reviewed.",
+  "numbers": [
+   "156 practising doctors (60 GPs, 68 GP trainees, 28 in other specialties) each answered six written cases: three with an AI assistant that retrieved and cited national and local guidance, three by searching manually; 842 answers in all, August to November 2026 (<a href=\"https://arxiv.org/abs/2612.29127\" target=\"_blank\" rel=\"noopener\">Thio et al., arXiv preprint 2612.29127, Dec 17, 2026</a>).",
+   "Fully correct answers: 243 of 420 (58%) with the assistant vs 196 of 422 (46%) with manual search; the authors report an odds ratio of 1.78 (95% CI 1.30 to 2.44) (<a href=\"https://arxiv.org/abs/2612.29127\" target=\"_blank\" rel=\"noopener\">Thio et al., arXiv preprint 2612.29127, Dec 17, 2026</a>).",
+   "Unsafe answers: 3.3% with the assistant vs 7.6% without (<a href=\"https://arxiv.org/abs/2612.29127\" target=\"_blank\" rel=\"noopener\">Thio et al., arXiv preprint 2612.29127, Dec 17, 2026</a>).",
+   "Median time 121 seconds with the assistant vs 158 seconds manually, but a timer fault meant time was recorded for only 54% of answers (<a href=\"https://arxiv.org/abs/2612.29127\" target=\"_blank\" rel=\"noopener\">Thio et al., arXiv preprint 2612.29127, Dec 17, 2026</a>).",
+   "The assistant's own advice was fully correct in 312 of 353 conversations (88%), higher than the doctors' final answers with it (<a href=\"https://arxiv.org/abs/2612.29127\" target=\"_blank\" rel=\"noopener\">Thio et al., arXiv preprint 2612.29127, Dec 17, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Comparing two groups fairly: crossover designs, percentage points and odds",
+   "html": "In a <b>crossover</b> design every doctor works both ways, so differences between doctors cancel out. Results can be reported as a difference in <b>percentage points</b> (58% minus 46%) or as an <b>odds ratio</b>. Odds are correct &divide; not correct, so 243 correct and 177 not is odds of 1.37. The authors' odds ratio (1.78) comes from a statistical model that also accounts for which doctor and which case, so it differs from the raw ratio you can compute. Notice one more thing: the AI's advice was right 88% of the time, but doctors using it were fully right only 58% of the time. Working <i>with</i> a tool well is its own skill."
+  },
+  "hook": {
+   "prompt": "Use the counts reported in the study.",
+   "parts": [
+    {
+     "label": "(a) Difference in percent fully correct, 243/420 vs 196/422, in percentage points. Two decimals.",
+     "answer": 11.41,
+     "tol": 0.02,
+     "unit": "points"
+    },
+    {
+     "label": "(b) Raw odds ratio: (243 &divide; 177) &divide; (196 &divide; 226). Two decimals.",
+     "answer": 1.58,
+     "tol": 0.01,
+     "unit": ""
+    },
+    {
+     "label": "(c) Percent less time at the median, 158 s to 121 s. One decimal.",
+     "answer": 23.4,
+     "tol": 0.1,
+     "unit": "%"
+    }
+   ],
+   "worked": "(a) 243 &divide; 420 = 57.86%; 196 &divide; 422 = 46.45%; difference <b>11.41 points</b>. (b) 1.373 &divide; 0.867 = <b>1.58</b>. The paper's 1.78 is adjusted for doctor and case, so the two numbers answer slightly different questions. (c) 37 &divide; 158 = <b>23.4%</b>, but time is missing for almost half the answers, so treat this one with caution."
+  },
+  "hides": "These were written cases, not real patients, and doctors knew they were in a study. Nearly half the time data are missing. Fully correct was 58% even with the assistant, so 4 in 10 answers still fell short. The abstract does not name the AI model or say who built the assistant. A preprint has not yet been checked by independent reviewers.",
+  "evidence": "Moderate: a randomized crossover study with 156 doctors and preset rules for judging accuracy, but a preprint (not peer-reviewed), read through its abstract only; the full paper and author affiliations were not read.",
+  "investigate": "Read the <a href=\"https://arxiv.org/abs/2612.29127\" target=\"_blank\" rel=\"noopener\">abstract</a>. List what the AI did (find and quote guidance) and what the doctor still had to do. Which step would you want a person to check every time?",
+  "related": [
+   {
+    "href": "index.html#coauthor",
+    "label": "Co-author with AI"
+   },
+   {
+    "href": "index.html#frontier",
+    "label": "The jagged frontier"
+   }
+  ],
+  "ask": [
+   "Not stated in the abstract: the model is not named; the assistant looked up and cited national and local clinical guidelines.",
+   "Doctors' answers to written cases: 58% fully correct with it vs 46% without; unsafe answers 3.3% vs 7.6%; time per answer.",
+   "Partly: the study protocol is public and the assistant shows the guidance it cites, but the model itself is not described in the abstract.",
+   "Yes: a doctor read the assistant's answer and wrote the final answer in every case.",
+   "In real use a patient could get wrong advice; in the study 3.3% of answers with the assistant were still unsafe. The doctor stays responsible.",
+   "Not applicable: a study on written cases, with no real patients.",
+   "156 doctors and 842 answers in the study; no patients."
+  ]
+ },
+{
+  "id": "ftc-google-gemini-children-coppa-2026",
+  "week": "2026-12-27",
+  "date": "2026-12-16",
+  "side": "harm",
+  "title": "Google agrees to pay a record $1 billion over claims it switched on its Gemini AI for children without asking parents",
+  "summary": "The Federal Trade Commission alleges Google turned on its Gemini chatbot for children under 13 by default, without clearly telling parents or getting their consent. Google agreed to a proposed settlement that still needs a judge's approval. These are allegations, not court findings (checked Dec 27, 2026).",
+  "numbers": [
+   "$1 billion civil penalty, which the FTC calls the largest ever for a violation of the Children's Online Privacy Protection Act (COPPA) (<a href=\"https://katv.com/news/nation-world/google-settles-with-ftc-for-1b-allows-parents-schools-opt-out-of-ai-mode-for-children-gemini-chatbot-coppa-rrt\" target=\"_blank\" rel=\"noopener\">The National News Desk via KATV, Dec 16, 2026</a>).",
+   "Complaint and proposed order filed Dec 16, 2026 in federal court in San Jose (FTC v. Google LLC, No. 5:26-cv-16100) (<a href=\"https://www.claimdepot.com/cases/ftc-charges-google-with-record-1b-coppa-penalty-over-gemini-ai-access-for-children\" target=\"_blank\" rel=\"noopener\">ClaimDepot, Dec 18, 2026</a>).",
+   "The FTC alleges that in May 2025 children got the same Gemini as teens, with no extra safeguards, and that the April 2025 notice to parents did not clearly say children would get it automatically (alleged; <a href=\"https://www.claimdepot.com/cases/ftc-charges-google-with-record-1b-coppa-penalty-over-gemini-ai-access-for-children\" target=\"_blank\" rel=\"noopener\">ClaimDepot, Dec 18, 2026</a>).",
+   "Proposed terms: parent or school consent before new child accounts use Gemini, with an on/off switch for 5 years; deletion of children's data collected without consent; a children's privacy program for 10 years (<a href=\"https://www.claimdepot.com/cases/ftc-charges-google-with-record-1b-coppa-penalty-over-gemini-ai-access-for-children\" target=\"_blank\" rel=\"noopener\">ClaimDepot, Dec 18, 2026</a>).",
+   "Most new controls take effect 120 days after a judge signs the order; the money goes to the US Treasury, not to families (<a href=\"https://www.claimdepot.com/cases/ftc-charges-google-with-record-1b-coppa-penalty-over-gemini-ai-access-for-children\" target=\"_blank\" rel=\"noopener\">ClaimDepot, Dec 18, 2026</a>).",
+   "Google said it will let schools and parents turn off AI features, including AI Overviews (<a href=\"https://katv.com/news/nation-world/google-settles-with-ftc-for-1b-allows-parents-schools-opt-out-of-ai-mode-for-children-gemini-chatbot-coppa-rrt\" target=\"_blank\" rel=\"noopener\">The National News Desk via KATV, Dec 16, 2026</a>)."
+  ],
+  "concept": {
+   "title": "Defaults decide: opt-in versus opt-out",
+   "html": "COPPA says online services must get <b>verifiable parental consent</b> before collecting personal information from children under 13. Consent is a <b>default</b> question: is a feature off until a parent says yes (<b>opt-in</b>), or on until a parent says no (<b>opt-out</b>)? Most people never change a default, so the default decides what most children actually get. That is why the proposed order makes Gemini for new child accounts depend on a parent's or school's yes."
+  },
+  "hook": {
+   "prompt": "Made-up teaching numbers: 1,000,000 child accounts. With opt-out, 5% of parents switch the AI off. With opt-in, 20% of parents switch it on.",
+   "parts": [
+    {
+     "label": "(a) Children using the AI with opt-out.",
+     "answer": 950000,
+     "tol": 1,
+     "unit": "children"
+    },
+    {
+     "label": "(b) Children using the AI with opt-in.",
+     "answer": 200000,
+     "tol": 1,
+     "unit": "children"
+    },
+    {
+     "label": "(c) How many times as many children use it under opt-out? Two decimals.",
+     "answer": 4.75,
+     "tol": 0.01,
+     "unit": "times"
+    }
+   ],
+   "worked": "(a) 1,000,000 &times; 0.95 = <b>950,000</b>. (b) 1,000,000 &times; 0.20 = <b>200,000</b>. (c) 950,000 &divide; 200,000 = <b>4.75 times</b>. Same parents, same product: only the default changed."
+  },
+  "hides": "These are the FTC's allegations; Google settled without the sources saying it admitted wrongdoing, and a judge had not yet approved the order (checked Dec 27, 2026). The number of children affected was not given. A record fine is small next to a very large company's yearly revenue. The coverage also describes some internal test results that are left out here.",
+  "evidence": "Moderate: a federal agency's complaint and proposed settlement, read through two news reports; the FTC's own release, complaint and order were not opened. Allegations, not a court ruling.",
+  "investigate": "Look at the settings on an app you use. Which features are on by default? Pick one and decide whether it should be opt-in or opt-out, and why.",
+  "related": [
+   {
+    "href": "index.html#companion",
+    "label": "Why does an AI companion feel like a friend?"
+   },
+   {
+    "href": "index.html#blackbox",
+    "label": "Can you see why?"
+   }
+  ],
+  "ask": [
+   "Not public in this case; the case is about who was given access, not how the model was trained.",
+   "Not public; the FTC alleges children got the teen version with no added safeguards.",
+   "No; but the complaint and proposed order are public court filings.",
+   "The FTC alleges parents were not clearly told or asked; the proposed order would require a parent's or school's yes.",
+   "Children's data were collected without consent (alleged); Google would pay $1 billion to the US Treasury; families get no payment.",
+   "Parents and schools would get an on/off switch; a judge must still approve the order (checked Dec 27, 2026).",
+   "Not stated in the sources; every child account with Gemini access."
+  ]
+ },
+{
+  "id": "eu-fines-tiktok-addictive-design-2026",
+  "week": "2026-12-27",
+  "date": "2026-12-17",
+  "side": "harm",
+  "title": "EU fines TikTok a record 1.91 billion euros for an app design that keeps users scrolling",
+  "summary": "The European Commission ruled that TikTok broke the Digital Services Act by not properly assessing or reducing the risks of features like autoplay, infinite scroll and its personalized feed. TikTok says it disagrees and will appeal.",
+  "numbers": [
+   "Fine: 1.91 billion euros (about $2 billion), the largest yet under the Digital Services Act (<a href=\"https://euobserver.com/260345/tiktok-to-pay-e1-9bn-for-addictive-design-in-largest-ever-digital-services-act-fine/\" target=\"_blank\" rel=\"noopener\">EUobserver, Dec 17, 2026</a>; <a href=\"https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/\" target=\"_blank\" rel=\"noopener\">BleepingComputer, Dec 17, 2026</a>).",
+   "The Commission found TikTok failed to assess (Article 34) and reduce (Article 35) risks to users' wellbeing from addictive design such as autoplay, infinite scroll and push notifications; its screen-time and parental tools were judged not enough (<a href=\"https://euobserver.com/260345/tiktok-to-pay-e1-9bn-for-addictive-design-in-largest-ever-digital-services-act-fine/\" target=\"_blank\" rel=\"noopener\">EUobserver, Dec 17, 2026</a>).",
+   "The Commission says users can easily watch more than 500 videos a day, and 15% of minors spend more than four hours a day on the platform (<a href=\"https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/\" target=\"_blank\" rel=\"noopener\">BleepingComputer, Dec 17, 2026</a>).",
+   "TikTok must submit an action plan by the end of May 2027; DSA fines can reach 6% of global yearly turnover (<a href=\"https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/\" target=\"_blank\" rel=\"noopener\">BleepingComputer, Dec 17, 2026</a>).",
+   "Formal proceedings began Feb 19, 2024 (<a href=\"https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/\" target=\"_blank\" rel=\"noopener\">BleepingComputer, Dec 17, 2026</a>). TikTok says it disagrees and will appeal (<a href=\"https://www.positive.news/society/good-news-stories-from-week-51-of-2026/\" target=\"_blank\" rel=\"noopener\">Positive News, Dec 18, 2026</a>)."
+  ],
+  "concept": {
+   "title": "What a feed is scored on is what it learns to do",
+   "html": "A personalized feed is a recommendation system: it predicts which video will keep you watching and shows that next. If it is <b>scored on watch time</b>, it gets better and better at holding attention, whether or not that is good for you. Autoplay and infinite scroll remove the natural stopping points. This is the same idea as the companion tool in AILab: <b>what you reward is what you get</b>. The EU's law asks the company to measure that risk and design against it."
+  },
+  "hook": {
+   "prompt": "Use the Commission's numbers, plus a labeled assumption in (a).",
+   "parts": [
+    {
+     "label": "(a) If someone watches 500 videos averaging 15 seconds each (assumption), how many minutes is that?",
+     "answer": 125,
+     "tol": 0.5,
+     "unit": "min"
+    },
+    {
+     "label": "(b) In a group of 1,000 minors, how many spend more than four hours a day on the app (15%)?",
+     "answer": 150,
+     "tol": 0.5,
+     "unit": "minors"
+    },
+    {
+     "label": "(c) At least how many hours a week does one of those minors spend on it?",
+     "answer": 28,
+     "tol": 0.5,
+     "unit": "hours"
+    }
+   ],
+   "worked": "(a) 500 &times; 15 = 7,500 s &divide; 60 = <b>125 minutes</b>, just over 2 hours, one short clip at a time. (b) 1,000 &times; 0.15 = <b>150</b>. (c) 4 &times; 7 = <b>28 hours</b> a week, more than a part-time job."
+  },
+  "hides": "\"Can easily watch more than 500 videos\" is a possibility, not an average. The 15% figure covers minors who use TikTok, not all minors. The decision can be appealed, and the sources read do not say how the fine was calculated or how many EU users TikTok has. Other apps use similar designs.",
+  "evidence": "Moderate to strong: a formal decision by the European Commission under EU law, read through two news reports (one partly paywalled); the Commission's own release was not opened. Under appeal by TikTok's statement.",
+  "investigate": "For one day, write down each time an app keeps playing or loading content without you choosing it. Which features remove a stopping point? What would you change if the app were scored on how you feel afterward?",
+  "related": [
+   {
+    "href": "index.html#scorebot",
+    "label": "Score the Bot"
+   },
+   {
+    "href": "index.html#companion",
+    "label": "Why does an AI companion feel like a friend?"
+   }
+  ],
+  "ask": [
+   "Not public; the case concerns TikTok's personalized feed, whose training data are not described in the sources.",
+   "Not public; the Commission says the design keeps users scrolling, with more than 500 videos a day possible.",
+   "No for the public; the Commission investigated under the Digital Services Act.",
+   "The Commission found TikTok did not properly assess or reduce the risks; its screen-time and parental tools were judged not enough.",
+   "Users' wellbeing, especially minors (15% spend more than four hours a day); TikTok was fined 1.91 billion euros.",
+   "TikTok says it will appeal; the sources do not describe a way for users to challenge their feed.",
+   "EU users of TikTok; the number was not given in the sources read."
+  ]
+ },
+ {
   "id": "ai-predicted-superconductor-2026",
   "week": "2026-12-20",
   "date": "2026-12-16",
